@@ -121,6 +121,7 @@
             <li>GitHub Actions</li>
             <li>uv &amp; pyproject.toml</li>
             <li>Ruff (lint &amp; format)</li>
+            <li>pytest-xdist (parallel runs)</li>
             <li>pytest-html reports</li>
             <li>Failure screenshots &amp; traces</li>
             <li>Git &amp; GitHub</li>
@@ -177,10 +178,10 @@
             <li>API responses checked against Pydantic v2 contract models, plus 400, 404 and 405 error cases</li>
             <li>Page Object Model with web-first assertions and no fixed sleeps in the UI layer</li>
             <li>Ad requests blocked with route interception and the cookie banner handled by <code>add_locator_handler</code> to keep CI stable</li>
-            <li>GitHub Actions runs Ruff and the suite on every push, with an HTML report, screenshots and Playwright traces on failure</li>
+            <li>GitHub Actions runs Ruff and the suite in parallel with <code>pytest-xdist</code> on every push, with an HTML report, screenshots and Playwright traces on failure</li>
           </ul>
           <ul class="tags" aria-label="Tech stack">
-            <li>Python</li><li>pytest</li><li>Playwright</li><li>requests</li><li>Pydantic</li><li>uv</li><li>GitHub Actions</li>
+            <li>Python</li><li>pytest</li><li>Playwright</li><li>requests</li><li>Pydantic</li><li>Ruff</li><li>uv</li><li>GitHub Actions</li>
           </ul>
           <div class="project__links">
             <a href="https://github.com/Mezzzaa/automationexercise-api-ui-automation" rel="noopener">View code</a>
@@ -209,6 +210,7 @@
             <li><code>data-test</code> and role-based locators, with frozen dataclasses for users, products and checkout data</li>
             <li>Known defects marked <code>xfail(strict=True)</code>, so CI stays green and flags the moment a bug is fixed</li>
             <li>Smoke and regression markers, a reusable <code>logged_in_page</code> fixture, and traces kept on failure</li>
+            <li>Runs in parallel with <code>pytest-xdist</code>; the login password comes from a <code>.env</code> file locally and a GitHub secret in CI, so no credentials are in the code</li>
           </ul>
           <ul class="tags" aria-label="Tech stack">
             <li>Python</li><li>pytest</li><li>Playwright</li><li>Ruff</li><li>uv</li><li>GitHub Actions</li>
