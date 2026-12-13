@@ -1,0 +1,32 @@
+[project]
+name = "my-website-tests"
+version = "0.1.0"
+description = "Automated Playwright + pytest checks for my portfolio site"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-playwright>=0.7",
+    "pytest-html>=4.1",
+    "axe-playwright-python>=0.1.10",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --strict-markers --tracing=retain-on-failure --screenshot=only-on-failure --html=reports/report.html --self-contained-html"
+markers = [
+    "smoke: fast checks that the page loads and shows the right content",
+    "a11y: accessibility checks (axe-core, alt text, headings, keyboard)",
+    "responsive: layout checks at mobile, tablet and desktop widths",
+    "external: checks that call real external URLs (needs internet)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
