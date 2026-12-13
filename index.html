@@ -27,6 +27,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -99,6 +100,8 @@
           <h3>API testing</h3>
           <ul class="tags">
             <li>REST APIs</li>
+            <li>Python requests</li>
+            <li>Pydantic schema validation</li>
             <li>HTTP methods &amp; status codes</li>
             <li>JSON response validation</li>
             <li>Negative cases</li>
@@ -141,11 +144,77 @@
       </div>
     </section>
 
-    <!-- Projects: M2 adds the automation case studies above the earlier work -->
+    <!-- Projects -->
     <section class="section container" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title" class="section__title">Projects</h2>
+      <h2 id="projects-title" class="section__title">Test automation projects</h2>
 
-      <h3 class="subsection__title">Earlier frontend work <span>(2024, hand-coded)</span></h3>
+      <div class="projects">
+        <article class="card project">
+          <header class="project__head">
+            <h3>AutomationExercise: API + UI hybrid suite</h3>
+            <a class="project__badge" href="https://github.com/Mezzzaa/automationexercise-api-ui-automation/actions/workflows/tests.yml" rel="noopener">
+              <img src="https://github.com/Mezzzaa/automationexercise-api-ui-automation/actions/workflows/tests.yml/badge.svg" alt="CI status for the AutomationExercise suite" height="20" loading="lazy">
+            </a>
+          </header>
+          <p class="project__summary">
+            Tests a demo e-commerce site through both its REST API and its browser UI. Test users are created and
+            deleted through the API, so the UI tests start from known data and clean up after themselves.
+          </p>
+          <ul class="project__stats" aria-label="Test counts">
+            <li><strong>21</strong> tests</li>
+            <li><strong>13</strong> API</li>
+            <li><strong>4</strong> UI</li>
+            <li><strong>4</strong> hybrid</li>
+            <li><strong>7</strong> negative</li>
+          </ul>
+          <ul class="project__points">
+            <li>API responses checked against Pydantic v2 contract models, plus 400, 404 and 405 error cases</li>
+            <li>Page Object Model with web-first assertions and no fixed sleeps in the UI layer</li>
+            <li>Ad requests blocked with route interception and the cookie banner handled by <code>add_locator_handler</code> to keep CI stable</li>
+            <li>GitHub Actions runs Ruff and the suite on every push, with an HTML report, screenshots and Playwright traces on failure</li>
+          </ul>
+          <ul class="tags" aria-label="Tech stack">
+            <li>Python</li><li>pytest</li><li>Playwright</li><li>requests</li><li>Pydantic</li><li>uv</li><li>GitHub Actions</li>
+          </ul>
+          <div class="project__links">
+            <a href="https://github.com/Mezzzaa/automationexercise-api-ui-automation" rel="noopener">View code</a>
+            <a href="https://github.com/Mezzzaa/automationexercise-api-ui-automation/actions/workflows/tests.yml" rel="noopener">CI runs</a>
+          </div>
+        </article>
+
+        <article class="card project">
+          <header class="project__head">
+            <h3>SauceDemo: cross-browser UI suite</h3>
+            <a class="project__badge" href="https://github.com/Mezzzaa/saucedemo-ui-automation/actions/workflows/ci.yml" rel="noopener">
+              <img src="https://github.com/Mezzzaa/saucedemo-ui-automation/actions/workflows/ci.yml/badge.svg" alt="CI status for the SauceDemo suite" height="20" loading="lazy">
+            </a>
+          </header>
+          <p class="project__summary">
+            End-to-end UI tests for a demo shop: login, product sorting, cart and full checkout, run in Chromium and
+            Firefox in parallel on every pull request.
+          </p>
+          <ul class="project__stats" aria-label="Test counts">
+            <li><strong>23</strong> tests</li>
+            <li><strong>2</strong> browsers</li>
+            <li><strong>3</strong> known bugs tracked</li>
+          </ul>
+          <ul class="project__points">
+            <li>Strict Page Object Model: page classes hold locators and actions, and all assertions live in the tests</li>
+            <li><code>data-test</code> and role-based locators, with frozen dataclasses for users, products and checkout data</li>
+            <li>Known defects marked <code>xfail(strict=True)</code>, so CI stays green and flags the moment a bug is fixed</li>
+            <li>Smoke and regression markers, a reusable <code>logged_in_page</code> fixture, and traces kept on failure</li>
+          </ul>
+          <ul class="tags" aria-label="Tech stack">
+            <li>Python</li><li>pytest</li><li>Playwright</li><li>Ruff</li><li>uv</li><li>GitHub Actions</li>
+          </ul>
+          <div class="project__links">
+            <a href="https://github.com/Mezzzaa/saucedemo-ui-automation" rel="noopener">View code</a>
+            <a href="https://github.com/Mezzzaa/saucedemo-ui-automation/actions/workflows/ci.yml" rel="noopener">CI runs</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection__title subsection__title--spaced">Earlier frontend work <span>(2024, hand-coded)</span></h3>
       <ul class="earlier">
         <li class="card earlier__item">
           <a href="https://mezzzaa.github.io/meme-motivation/" rel="noopener">
@@ -166,6 +235,45 @@
           </a>
         </li>
       </ul>
+    </section>
+
+    <!-- Experience -->
+    <section class="section container" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="section__title">Experience</h2>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <h3>Zanko Sdn Bhd <span class="timeline__when">2024 – present</span></h3>
+          <p class="timeline__role">Junior OMS Implementer <span>(2026 – present)</span></p>
+          <ul>
+            <li>Coordinate functional, integration and regression testing and pre-deployment dry runs for the Online Marking System, and confirm defect fixes before production go-live.</li>
+            <li>Built Playwright UI scripts, starting from Codegen, to support functional and regression checks.</li>
+            <li>Verify production, staging and practice environments: exam data, user roles and marking settings.</li>
+          </ul>
+          <p class="timeline__role">Functional Engineer <span>(2024 – 2026)</span></p>
+          <ul>
+            <li>Turned business requirements into traceable test scenarios and test cases.</li>
+            <li>Ran functional tests on system changes before customer UAT, and reported and tracked defects until they were fixed.</li>
+          </ul>
+        </li>
+        <li class="timeline__item">
+          <h3>Ericsson Resource &amp; Competence Center <span class="timeline__when">2021 – 2024</span></h3>
+          <p class="timeline__role">RCO / Electronic Repair Technician</p>
+          <ul>
+            <li>Tested and diagnosed electronic hardware, worked with engineers on root-cause analysis, and kept audit-ready test and repair records.</li>
+          </ul>
+        </li>
+        <li class="timeline__item">
+          <h3>Earlier roles <span class="timeline__when">2020 – 2021</span></h3>
+          <ul>
+            <li>Junior System Engineer at Absec Malaysia: ran scripted tests for cashless payment applications and prepared test data.</li>
+            <li>IT Support at Wee Ho Enterprise.</li>
+          </ul>
+        </li>
+        <li class="timeline__item">
+          <h3>Education</h3>
+          <p class="timeline__role">Diploma in Electronic Engineering (Computer), Politeknik Sultan Mizan Zainal Abidin <span>(Dean's List)</span></p>
+        </li>
+      </ol>
     </section>
 
     <!-- Contact -->
