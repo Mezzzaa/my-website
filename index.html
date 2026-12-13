@@ -3,83 +3,185 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mirza R</title>
-  <link rel="stylesheet" href="./PWebsiteStyle.css">
+  <title>Mirza Rohaizad | Junior QA Automation Engineer</title>
+  <meta name="description" content="Mirza Rohaizad, Junior QA Automation Engineer. UI and API test automation with Playwright, Python, pytest and GitHub Actions.">
+  <meta name="theme-color" content="#0f1a1c">
+
+  <!-- Social preview (LinkedIn, WhatsApp, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mirza Rohaizad | Junior QA Automation Engineer">
+  <meta property="og:description" content="UI and API test automation with Playwright, Python, pytest and GitHub Actions.">
+  <meta property="og:url" content="https://mezzzaa.github.io/my-website/">
+  <meta property="og:image" content="https://mezzzaa.github.io/my-website/image/profile-pic.jpg">
+
+  <link rel="icon" href="./image/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
 </head>
-<body class="gradient-background main-container">
-  <header>
-    <h1>
-      Mirza Rohaizad
-    </h1>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav__brand" href="#top">Mirza<span>.qa</span></a>
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <section>
-    <div class="section-1">
-      <img class="profileImage" src="./image/profile-pic.jpg" alt="Mirza Profile Picture">
-      <h2>
-        <div class="glitch">
-          Junior
-          <div class="stack" style="--stacks: 3;">
-            <span style="--index: 0;">Frontend</span>
-            <span style="--index: 1;">Frontend</span>
-            <span style="--index: 2;">Frontend</span>
-          </div>
-          <span class="right">Developer</span>
-        </div>
-      </h2>
-    </div>
-  </section>
-
-  <hr>
-
-  <!-- About -->
-  <section>
-    <div class="section-1">
-      <h3>About Me</h3>
-      <p class="intro">Greetings, I'm Mirza Rohaizad, transitioning careers to pursue my 
-        passion for web development. Eager to begin as a Junior Frontend Developer and work towards 
-        becoming a Fullstack Developer, I bring enthusiasm and a drive to excel. <br><br> With a solid foundation 
-        in frontend technologies and a hunger for learning, I'm excited to contribute to your team and grow 
-        together in creating innovative digital experiences. Let's connect and discuss how I can be a valuable
-         asset to your organization.</p>
-    </div>
-  </section>
-  <hr>
-  <!-- Skills -->
-  <section>
-    <div>
-      <h3>Portfolio</h3>
-      <div >
-        <div class="li-portfolio">
-          <div>
-            <h4>Meme Motivation</h4><a href="https://mezzzaa.github.io/meme-motivation/"><img class="portfolio-img" src="./image/meme-moti.png" alt="meme-motivation website screenshot"></a>
-          </div>
-          <div>
-            <h4>Web Design Agency</h4><a href="https://mezzzaa.github.io/WebDesignAgencyPrototype/"><img class="portfolio-img" src="./image/web-design-agency.png" alt="web design agency website screenshot"></a>
-          </div>
-          <div>
-            <h4>Resume Basic HTML</h4><a href="https://mezzzaa.github.io/html-resume/"><img class="portfolio-img" src="./image/resume.png" alt="Resume website screenshot"></a>
-          </div>
-            
-
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <img class="hero__photo" src="./image/profile-pic.jpg" alt="Portrait of Mirza Rohaizad" width="160" height="160">
+      <div class="hero__text">
+        <p class="hero__status"><span class="dot" aria-hidden="true"></span> Open to Junior QA Automation roles</p>
+        <h1 id="hero-title">Mirza Rohaizad</h1>
+        <p class="hero__role">Junior QA Automation Engineer</p>
+        <p class="hero__pitch">
+          I build reliable UI and API test suites with <strong>Playwright</strong>, <strong>Python</strong>
+          and <strong>pytest</strong>, running in <strong>GitHub Actions</strong>. I started out in frontend
+          development, so I understand the HTML and CSS I'm testing. That helps me write stable locators and
+          tell a real bug apart from a flaky test.
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#projects">View my test projects</a>
+          <a class="btn" href="https://github.com/Mezzzaa" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/mirzarohaizad" rel="noopener">LinkedIn</a>
+          <!-- M5: add resume once ready
+          <a class="btn" href="./resume/Mirza-Rohaizad-Resume.pdf">Resume (PDF)</a>
+          -->
         </div>
       </div>
-    </div>
-  </section>
-  <hr>
-  <!-- Contact -->
-  <section>
-    <div>
-      <h3>Contact</h3>
-      <div class="section-1">
-        <h4>Open to Opportunities<h4>
-          <a class="button" href="mailto:mirzarohaizad@gmail.com">Contact Me</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <p>&copy; 2024 Mirza Rohaizad. All rights reserved.</p>
+    <!-- About -->
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="section__title">About me</h2>
+      <div class="about">
+        <p>
+          My path into QA started with an electronics engineering diploma and hands-on technical work. It then
+          moved to functional engineering and system implementation, where I work with users through UAT and
+          functional testing before each release.
+        </p>
+        <p>
+          In 2024 I taught myself frontend development and built small websites by hand. Now I focus on test
+          automation: Page Object Model suites, API and UI hybrid tests, and CI pipelines that keep traces and
+          screenshots when something fails, so a failure gets debugged instead of just re-run.
+        </p>
+        <p>
+          I'm looking for a junior automation role where I can learn from an experienced QA team and help the
+          team ship with confidence.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section container" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="section__title">Skills &amp; tools</h2>
+      <div class="skills">
+        <article class="card">
+          <h3>UI automation</h3>
+          <ul class="tags">
+            <li>Playwright (Python)</li>
+            <li>pytest</li>
+            <li>Page Object Model</li>
+            <li>conftest.py fixtures</li>
+            <li>Role-based locators</li>
+            <li>Web-first assertions</li>
+            <li>Trace Viewer</li>
+            <li>Chromium &amp; Firefox</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>API testing</h3>
+          <ul class="tags">
+            <li>REST APIs</li>
+            <li>HTTP methods &amp; status codes</li>
+            <li>JSON response validation</li>
+            <li>Negative cases</li>
+            <li>API + UI hybrid flows</li>
+            <li>Test data setup &amp; cleanup</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>CI/CD &amp; tooling</h3>
+          <ul class="tags">
+            <li>GitHub Actions</li>
+            <li>uv &amp; pyproject.toml</li>
+            <li>Ruff (lint &amp; format)</li>
+            <li>pytest-html reports</li>
+            <li>Failure screenshots &amp; traces</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>QA fundamentals</h3>
+          <ul class="tags">
+            <li>Test case design</li>
+            <li>Boundary &amp; negative testing</li>
+            <li>Smoke vs regression (pytest markers)</li>
+            <li>Flaky test debugging</li>
+            <li>UAT &amp; functional testing</li>
+            <li>Bug reporting</li>
+            <li>ISTQB CTFL v4.0 (preparing)</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Frontend background</h3>
+          <ul class="tags">
+            <li>HTML5</li>
+            <li>CSS3 &amp; responsive layout</li>
+            <li>Browser DevTools</li>
+            <li>Accessibility basics</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects: M2 adds the automation case studies above the earlier work -->
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section__title">Projects</h2>
+
+      <h3 class="subsection__title">Earlier frontend work <span>(2024, hand-coded)</span></h3>
+      <ul class="earlier">
+        <li class="card earlier__item">
+          <a href="https://mezzzaa.github.io/meme-motivation/" rel="noopener">
+            <img src="./image/meme-moti.png" alt="Screenshot of the Meme Motivation website" width="1920" height="960" loading="lazy">
+            <span>Meme Motivation</span>
+          </a>
+        </li>
+        <li class="card earlier__item">
+          <a href="https://mezzzaa.github.io/WebDesignAgencyPrototype/" rel="noopener">
+            <img src="./image/web-design-agency.png" alt="Screenshot of the Web Design Agency prototype" width="1894" height="961" loading="lazy">
+            <span>Web Design Agency</span>
+          </a>
+        </li>
+        <li class="card earlier__item">
+          <a href="https://mezzzaa.github.io/html-resume/" rel="noopener">
+            <img src="./image/resume.png" alt="Screenshot of the HTML resume page" width="1896" height="958" loading="lazy">
+            <span>Resume in Basic HTML</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section__title">Let's talk</h2>
+      <p>I'm open to Junior QA Automation and QA Engineer roles. The fastest way to reach me is by email.</p>
+      <div class="actions actions--center">
+        <a class="btn btn--primary" href="mailto:mirzarohaizad@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/mirzarohaizad" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Mezzzaa" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Mirza Rohaizad · Built with HTML &amp; CSS, hosted on GitHub Pages</p>
   </footer>
 </body>
 </html>
