@@ -1,5 +1,7 @@
 # my-website
 
+[![Site Tests](https://github.com/Mezzzaa/my-website/actions/workflows/tests.yml/badge.svg)](https://github.com/Mezzzaa/my-website/actions/workflows/tests.yml)
+
 Personal portfolio of **Mirza Rohaizad**, Junior QA Automation Engineer.
 Live site: https://mezzzaa.github.io/my-website/
 
@@ -27,3 +29,14 @@ Playwright trace in `test-results/` (open it with `uv run playwright show-trace 
 | `a11y`       | axe-core scan, image alt text, heading order, skip link via keyboard  |
 | `responsive` | No horizontal scroll and hero visible at 390, 768 and 1366 px widths  |
 | `external`   | Every external link responds (LinkedIn skipped: it blocks bots)       |
+
+## Continuous integration
+
+`.github/workflows/tests.yml` runs on every push and pull request to `main`:
+
+1. **Lint & Format:** `ruff check` and `ruff format --check`
+2. **Playwright tests:** everything except `external`, then uploads the HTML report
+   (and traces if something failed) as build artifacts
+
+External links are checked in a separate job every Monday and on manual runs, so an outage
+on another website can't block a pull request.

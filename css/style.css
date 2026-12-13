@@ -478,3 +478,14 @@ code {
   font-size: 0.95rem;
 }
 .timeline ul li { margin-bottom: 0.3rem; }
+
+/* CI badge in footer (M4) */
+.site-footer__ci {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem !important;
+}
+.site-footer__ci img { display: block; height: 20px; width: auto; }
