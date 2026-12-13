@@ -10,3 +10,6 @@ test-results/
 
 # Private notes (never pushed)
 interview-notes/
+
+# Editor
+.vscode/
