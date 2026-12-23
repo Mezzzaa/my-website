@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SauceDemo QA case study | Mirza Rohaizad</title>
+  <meta name="description" content="How I tested the SauceDemo shop: risks, test scenarios, three bug reports and a release recommendation.">
+  <meta name="theme-color" content="#0f1a1c">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SauceDemo QA case study | Mirza Rohaizad">
+  <meta property="og:description" content="Risks, test scenarios, three bug reports and a release recommendation.">
+  <meta property="og:url" content="https://mezzzaa.github.io/my-website/case-studies/saucedemo.html">
+  <meta property="og:image" content="https://mezzzaa.github.io/my-website/image/profile-pic.jpg">
+
+  <link rel="icon" href="../image/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav__brand" href="../index.html">Mirza<span>.qa</span></a>
+      <ul class="nav__links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container case-study">
+    <a class="case-study__back" href="../index.html#projects">Back to projects</a>
+    <h1>SauceDemo QA case study</h1>
+    <p class="case-study__meta">Mirza Rohaizad, <time datetime="2026-12-23">23 December 2026</time></p>
+
+    <section aria-labelledby="scope-title">
+      <h2 id="scope-title">What I tested</h2>
+      <p>I tested the main shopping journey on <a href="https://www.saucedemo.com" rel="noopener">SauceDemo</a>, a demo online shop: login, product list, cart and checkout.</p>
+      <p><strong>In scope:</strong> login and logout, login errors, sorting, adding and removing items, checkout form validation, and order totals.</p>
+      <p><strong>Out of scope:</strong> performance, security, accessibility and mobile layouts. I also did not cover checkout with an empty cart, or whether the cart survives a logout.</p>
+      <p>SauceDemo provides test users with deliberate defects. The bugs below come from one of them, <code>problem_user</code>. The same flows are covered for <code>standard_user</code> as the comparison.</p>
+    </section>
+
+    <section aria-labelledby="approach-title">
+      <h2 id="approach-title">How I tested it</h2>
+      <p>I ranked each area by what a failure would cost the shop, then tested the highest risk first.</p>
+      <div class="table-wrap" role="region" aria-label="Risk ranking table" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Priority</th><th scope="col">Area</th><th scope="col">What could go wrong</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>Checkout</td><td>Customers cannot pay, or pay the wrong total</td></tr>
+            <tr><th scope="row">2</th><td>Login</td><td>Customers cannot get in, or a locked user can</td></tr>
+            <tr><th scope="row">3</th><td>Cart</td><td>The order contains the wrong items</td></tr>
+            <tr><th scope="row">4</th><td>Product list</td><td>Products are hard to find or compare</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>I wrote 16 test cases covering normal use, invalid input and known defects. I then automated them with Playwright and pytest so they can be repeated in Chromium and Firefox. The <a href="https://github.com/Mezzzaa/saucedemo-ui-automation" rel="noopener">code is on GitHub</a>.</p>
+    </section>
+
+    <section aria-labelledby="scenarios-title">
+      <h2 id="scenarios-title">Test scenarios</h2>
+      <p>These six scenarios cover the highest risks. The IDs match my written test cases.</p>
+      <div class="table-wrap" role="region" aria-label="Test scenarios table" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Test case</th><th scope="col">Scenario</th><th scope="col">Expected result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">TC-CHK-01</th><td>A customer buys a backpack and a bike light</td><td>Total is $43.18: $39.98 for the items plus 8% tax</td></tr>
+            <tr><th scope="row">TC-CHK-02</th><td>A customer leaves out a name or postal code</td><td>Checkout stops and names the missing field</td></tr>
+            <tr><th scope="row">TC-CHK-04</th><td>A customer cancels checkout</td><td>The item is still in the cart</td></tr>
+            <tr><th scope="row">TC-AUTH-04</th><td>A locked-out user tries to log in</td><td>Access is refused with a clear message</td></tr>
+            <tr><th scope="row">TC-AUTH-06</th><td>A visitor opens the product page without logging in</td><td>They are sent back to the login page</td></tr>
+            <tr><th scope="row">TC-INV-02</th><td>A customer adds two items, then removes one</td><td>The cart count goes from 2 to 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="bugs-title">
+      <h2 id="bugs-title">Bugs found</h2>
+
+      <article class="card bug" id="bug-01">
+        <h3>BUG-01: Last name typed at checkout overwrites the first name</h3>
+        <dl class="bug__facts">
+          <dt>Severity</dt><dd>Critical. The last name is required, so the affected user cannot complete an order.</dd>
+          <dt>Priority</dt><dd>High. Fix before release.</dd>
+          <dt>Environment</dt><dd>www.saucedemo.com, Chrome 159, 23 December 2026, user <code>problem_user</code></dd>
+          <dt>Related test case</dt><dd>TC-BUG-03</dd>
+        </dl>
+        <h4>Steps to reproduce</h4>
+        <ol>
+          <li>Log in as <code>problem_user</code>.</li>
+          <li>Add Sauce Labs Backpack to the cart.</li>
+          <li>Open the cart and click Checkout.</li>
+          <li>Type "Mirza" in First Name.</li>
+          <li>Type "QA" in Last Name, one letter at a time.</li>
+          <li>Type "50450" in the postal code field and click Continue.</li>
+        </ol>
+        <h4>Expected result</h4>
+        <p>First Name shows "Mirza", Last Name shows "QA", and the order overview page opens.</p>
+        <h4>Actual result</h4>
+        <p>First Name changes from "Mirza" to "A", the last letter typed in Last Name. Last Name stays empty. Continue shows "Error: Last Name is required". The same steps work for <code>standard_user</code>.</p>
+        <figure>
+          <img src="../image/saucedemo-bug-01.webp" alt="Checkout form showing First Name A, an empty Last Name and the error Last Name is required" width="1200" height="768" loading="lazy">
+          <figcaption>The form after step 6</figcaption>
+        </figure>
+      </article>
+
+      <article class="card bug" id="bug-02">
+        <h3>BUG-02: All six products show the same dog picture</h3>
+        <dl class="bug__facts">
+          <dt>Severity</dt><dd>Medium. Customers cannot see what they are buying, but they can still add items to the cart.</dd>
+          <dt>Priority</dt><dd>High. It is the first thing every affected customer sees after login.</dd>
+          <dt>Environment</dt><dd>www.saucedemo.com, Chrome 159, 23 December 2026, user <code>problem_user</code></dd>
+          <dt>Related test case</dt><dd>TC-BUG-01</dd>
+        </dl>
+        <h4>Steps to reproduce</h4>
+        <ol>
+          <li>Log in as <code>problem_user</code>.</li>
+          <li>Look at the picture on each of the six products.</li>
+        </ol>
+        <h4>Expected result</h4>
+        <p>Each product shows its own picture, as it does for <code>standard_user</code>.</p>
+        <h4>Actual result</h4>
+        <p>All six products show the same picture of a dog with a tennis ball.</p>
+        <figure>
+          <img src="../image/saucedemo-bug-02.webp" alt="Product page where all six products show the same dog picture" width="1100" height="1110" loading="lazy">
+          <figcaption>The product page after step 1</figcaption>
+        </figure>
+      </article>
+
+      <article class="card bug" id="bug-03">
+        <h3>BUG-03: Sorting products by price does not change the order</h3>
+        <dl class="bug__facts">
+          <dt>Severity</dt><dd>Medium. Sorting does not work, but customers can still find products by scrolling.</dd>
+          <dt>Priority</dt><dd>Medium. Fix it after BUG-01 and BUG-02.</dd>
+          <dt>Environment</dt><dd>www.saucedemo.com, Chrome 159, 23 December 2026, user <code>problem_user</code></dd>
+          <dt>Related test case</dt><dd>TC-BUG-02</dd>
+        </dl>
+        <h4>Steps to reproduce</h4>
+        <ol>
+          <li>Log in as <code>problem_user</code>.</li>
+          <li>Open the sort menu at the top right of the product page.</li>
+          <li>Choose "Price (high to low)".</li>
+        </ol>
+        <h4>Expected result</h4>
+        <p>Prices run $49.99, $29.99, $15.99, $15.99, $9.99, $7.99, as they do for <code>standard_user</code>.</p>
+        <h4>Actual result</h4>
+        <p>Prices stay at $29.99, $9.99, $15.99, $49.99, $7.99, $15.99, and the menu still says "Name (A to Z)". "Price (low to high)" and "Name (Z to A)" also do nothing. The page looks the same as in the BUG-02 screenshot.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="conclusion-title">
+      <h2 id="conclusion-title">Conclusion</h2>
+      <p>If <code>problem_user</code> were a real customer, I would not release this version. BUG-01 must be fixed first, because it stops the customer from completing an order.</p>
+      <p>BUG-02 should be fixed next, because it affects every product on the first page. BUG-03 could wait for a later release, since customers can still browse and buy.</p>
+      <p>Next, I would test checkout with an empty cart, and whether the cart is kept after logging out and back in.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Mirza Rohaizad · <a href="../index.html">Back to portfolio</a></p>
+  </footer>
+</body>
+</html>
