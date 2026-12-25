@@ -47,6 +47,7 @@ def test_nav_link_scrolls_to_its_section(portfolio: PortfolioPage, section_id: s
     [
         ("AutomationExercise: API + UI hybrid suite", "automationexercise-api-ui-automation"),
         ("SauceDemo: cross-browser UI suite", "saucedemo-ui-automation"),
+        ("Exam marking: UI, API and SQL suite", "exam-marking-test-automation"),
     ],
 )
 def test_project_card_links_to_repo_and_ci(portfolio: PortfolioPage, title: str, repo: str) -> None:

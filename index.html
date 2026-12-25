@@ -225,6 +225,39 @@
             <a href="https://github.com/Mezzzaa/saucedemo-ui-automation/actions/workflows/ci.yml" rel="noopener">CI runs</a>
           </div>
         </article>
+
+        <article class="card project">
+          <header class="project__head">
+            <h3>Exam marking: UI, API and SQL suite</h3>
+            <a class="project__badge" href="https://github.com/Mezzzaa/exam-marking-test-automation/actions/workflows/tests.yml" rel="noopener">
+              <img src="https://github.com/Mezzzaa/exam-marking-test-automation/actions/workflows/tests.yml/badge.svg" alt="CI status for the exam marking suite" height="20" loading="lazy">
+            </a>
+          </header>
+          <p class="project__summary">
+            Tests a small practice app where a marker enters exam marks and a supervisor approves them. The tests check
+            the web page, the API and the database, because a page can show one mark while the database holds another.
+          </p>
+          <ul class="project__stats" aria-label="Test counts">
+            <li><strong>41</strong> tests</li>
+            <li><strong>33</strong> API</li>
+            <li><strong>8</strong> UI</li>
+            <li><strong>2</strong> user roles</li>
+          </ul>
+          <ul class="project__points">
+            <li>I found a flaw in the first mock-up: the screen showed 11, but 85 was approved. It became a rule in the app and an automated test</li>
+            <li>Boundary tests for marks -1, 0, 100 and 101, and for both sides of every grade cut-off</li>
+            <li>Role tests for 401 and 403 responses, with SQL checks that the saved mark did not change</li>
+            <li>Marker and supervisor logged in at the same time, to test a mark that changes during approval</li>
+            <li>App and tests built with AI assistance (Claude); all data is invented</li>
+          </ul>
+          <ul class="tags" aria-label="Tech stack">
+            <li>Python</li><li>pytest</li><li>Playwright</li><li>SQL (SQLite)</li><li>FastAPI</li><li>Ruff</li><li>uv</li><li>GitHub Actions</li>
+          </ul>
+          <div class="project__links">
+            <a href="https://github.com/Mezzzaa/exam-marking-test-automation" rel="noopener">View code</a>
+            <a href="https://github.com/Mezzzaa/exam-marking-test-automation/actions/workflows/tests.yml" rel="noopener">CI runs</a>
+          </div>
+        </article>
       </div>
 
       <h3 class="subsection__title subsection__title--spaced">Earlier frontend work <span>(2024, hand-coded)</span></h3>
