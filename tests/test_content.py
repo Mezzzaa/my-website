@@ -67,3 +67,13 @@ def test_project_card_links_to_repo_and_ci(portfolio: PortfolioPage, title: str,
 
 def test_contact_email_link(portfolio: PortfolioPage) -> None:
     expect(portfolio.email_link).to_have_attribute("href", "mailto:mirzarohaizad@gmail.com")
+
+
+def test_resume_link_opens_a_pdf(portfolio: PortfolioPage) -> None:
+    expect(portfolio.resume_link).to_be_visible()
+
+    href = portfolio.resume_link.evaluate("link => link.href")
+    response = portfolio.page.request.get(href)
+
+    assert response.status == 200, f"{href} returned {response.status}"
+    assert response.body().startswith(b"%PDF"), f"{href} is not a PDF"

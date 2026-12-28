@@ -17,6 +17,7 @@ class PortfolioPage:
         self.heading = page.get_by_role("heading", level=1)
         self.project_cards = page.locator("#projects article.project")
         self.email_link = page.get_by_role("link", name="Email me")
+        self.resume_link = page.get_by_role("link", name="Resume (PDF)")
 
     def open(self) -> None:
         self.page.goto("/")
